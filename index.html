@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Español Paso a Paso</title>
+  <meta name="description" content="Aprende español de supervivencia (A0-A1): saludos, el instituto y la ciudad.">
+  <meta name="theme-color" content="#faf7f0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f5f74'/%3E%3Cpath d='M12 50h12V38h12V26h12V14h6' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+
+  <script>
+    // Applied before first paint so a saved dark theme never flashes light.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('epap-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --surface: #ffffff;
+      --surface-2: #f1ede3;
+      --text: #1c2733;
+      --muted: #51606f;
+      --border: #ddd6c8;
+      --primary: #1f5f74;
+      --primary-strong: #174a5b;
+      --on-primary: #ffffff;
+      --primary-soft: #e2f0f4;
+      --ok-bg: #ddf5e8;
+      --ok-border: #2f9e6c;
+      --ok-text: #14603d;
+      --bad-bg: #ffe6e0;
+      --bad-border: #e0705a;
+      --bad-text: #943423;
+      --star: #e9a10b;
+      --shadow: 0 1px 2px rgba(28, 39, 51, .06), 0 6px 20px rgba(28, 39, 51, .07);
+      --radius: 18px;
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #10161d;
+      --surface: #1a232e;
+      --surface-2: #232f3c;
+      --text: #eef3f7;
+      --muted: #b3c0cd;
+      --border: #344352;
+      --primary: #72c4da;
+      --primary-strong: #94d6e8;
+      --on-primary: #07222b;
+      --primary-soft: #1d3945;
+      --ok-bg: #163b2b;
+      --ok-border: #52c08c;
+      --ok-text: #a8ecca;
+      --bad-bg: #46231f;
+      --bad-border: #ef8b76;
+      --bad-text: #ffc4b7;
+      --star: #ffc23d;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .3);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-weight: 500;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    [tabindex="-1"]:focus { outline: none; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 8px;
+      top: -80px;
+      z-index: 20;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .skip-link:focus { top: 8px; }
+
+    /* ---------- Cabecera ---------- */
+
+    .topbar {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: max(10px, env(safe-area-inset-top)) 14px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      margin-right: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: none;
+      font-weight: 900;
+      font-size: 1.05rem;
+      text-align: left;
+    }
+    .brand svg { width: 32px; height: 32px; flex: none; }
+
+    .stars-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .star { color: var(--star); }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      font-size: 1.15rem;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4px 14px max(20px, env(safe-area-inset-bottom));
+    }
+
+    /* ---------- Botones ---------- */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 8px 18px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      font-weight: 800;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-strong); }
+    .btn-quiet {
+      min-height: 44px;
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .95rem;
+    }
+    .btn:disabled { opacity: .4; cursor: default; }
+    .btn:disabled:hover { border-color: var(--border); }
+
+    /* ---------- Inicio ---------- */
+
+    .hero { padding: 10px 2px 16px; }
+    .hero h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 900; line-height: 1.15; }
+    .hero p { margin-top: 6px; color: var(--muted); }
+
+    .block-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+    .block-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 4px 14px;
+      padding: 16px;
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .block-card:hover { border-color: var(--primary); }
+    .block-card .block-icon {
+      grid-row: span 3;
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      font-size: 2.2rem;
+    }
+    .block-card .block-title { font-weight: 900; font-size: 1.15rem; line-height: 1.2; }
+    .block-card .arrow { grid-row: span 3; color: var(--primary); font-size: 1.5rem; font-weight: 900; }
+    .block-card .block-sample { color: var(--muted); font-size: .92rem; }
+    .block-card .meter-row { margin-top: 4px; }
+
+    .meter-row { display: flex; align-items: center; gap: 10px; }
+    .meter {
+      flex: 1;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--surface-2);
+    }
+    .meter > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--ok-border);
+      transition: width .4s ease;
+    }
+    .meter-stars { font-size: .95rem; letter-spacing: 1px; white-space: nowrap; }
+    .meter-stars .off { color: var(--muted); opacity: .45; }
+
+    .home-footer { margin-top: 18px; text-align: center; color: var(--muted); font-size: .95rem; }
+    .home-footer .btn { margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- Bloque y pestañas ---------- */
+
+    .block-head { display: flex; align-items: center; gap: 10px; }
+    .block-head .block-info { flex: 1; min-width: 0; }
+    .block-head h1 { font-size: 1.15rem; font-weight: 900; line-height: 1.2; }
+    .block-head .meter-row { margin-top: 5px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin: 10px 0;
+      padding: 4px;
+      border-radius: 16px;
+      background: var(--surface-2);
+    }
+    .tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 4px 2px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: .9rem;
+      line-height: 1.2;
+    }
+    .tab[aria-selected="true"] { background: var(--surface); color: var(--primary); box-shadow: var(--shadow); }
+    .tab .done-mark { position: absolute; top: 3px; right: 7px; color: var(--star); }
+
+    .panel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      margin-bottom: 8px;
+    }
+    .instruction { font-weight: 800; }
+
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 8px 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-weight: 800;
+      font-size: .92rem;
+    }
+    .switch .track {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      border-radius: 99px;
+      background: var(--muted);
+      transition: background .2s;
+    }
+    .switch .track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface);
+      transition: transform .2s;
+    }
+    .switch[aria-checked="true"] .track { background: var(--primary); }
+    .switch[aria-checked="true"] .track::after { transform: translateX(16px); }
+
+    .card {
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- Modo 1: Explora ---------- */
+
+    .flashcard {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .flashcard .counter { align-self: flex-end; color: var(--muted); font-size: .9rem; font-weight: 700; }
+    .flashcard .big-emoji { margin-top: -14px; font-size: clamp(3.6rem, 17vw, 5.5rem); line-height: 1.15; }
+    .flashcard h2 { font-size: clamp(1.6rem, 7vw, 2.3rem); font-weight: 900; line-height: 1.15; text-wrap: balance; }
+    .flashcard .pista { color: var(--muted); font-size: 1.1rem; }
+    .flashcard .nota {
+      padding: 3px 12px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .example {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      text-align: left;
+    }
+    .example p { flex: 1; font-weight: 700; }
+    .example small { display: block; color: var(--muted); font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .thumb {
+      position: relative;
+      min-height: 46px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 1.35rem;
+    }
+    .thumb.seen { border-color: var(--ok-border); background: var(--ok-bg); }
+    .thumb[aria-current="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+
+    /* ---------- Modo 2: Relaciona ---------- */
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: repeat(5, minmax(66px, auto));
+      grid-auto-flow: column;
+      gap: 8px 10px;
+    }
+    .match-col { display: contents; }
+    .tile {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 66px;
+      padding: 8px 10px;
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      background: var(--surface);
+      text-align: left;
+      line-height: 1.2;
+    }
+    .tile.word { justify-content: center; text-align: center; font-weight: 900; }
+    .tile .tile-emoji { flex: none; font-size: 1.7rem; }
+    .tile .tile-clue { font-size: .95rem; font-weight: 700; }
+    .tile[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); }
+    .tile.matched {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      cursor: default;
+    }
+    .tile.matched::after {
+      content: "✓";
+      position: absolute;
+      top: -7px;
+      right: -5px;
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ok-border);
+      color: var(--surface);
+      font-size: .85rem;
+      font-weight: 900;
+    }
+    .tile.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      animation: shake .4s ease;
+    }
+    @keyframes shake {
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    .message { min-height: 1.6em; margin: 10px 0 4px; text-align: center; font-weight: 800; }
+    .message.ok { color: var(--ok-text); }
+    .message.bad { color: var(--bad-text); }
+    .center { display: flex; justify-content: center; }
+
+    /* ---------- Modo 3: ¿Qué dices? ---------- */
+
+    .situation { display: flex; align-items: center; gap: 12px; padding: 14px; }
+    .situation .situation-emoji { flex: none; font-size: 2.8rem; line-height: 1; }
+    .situation h2 { flex: 1; font-size: 1.15rem; font-weight: 800; }
+
+    .options { display: grid; gap: 10px; margin-top: 12px; }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 56px;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      background: var(--surface);
+      font-weight: 800;
+      text-align: left;
+    }
+    .option .letter {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: .9rem;
+    }
+    .option:not([aria-disabled="true"]):hover { border-color: var(--primary); }
+    .option[aria-disabled="true"] { cursor: default; }
+    .option.right { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+    .option.wrong { border-color: var(--bad-border); background: var(--bad-bg); color: var(--bad-text); animation: shake .4s ease; }
+    .option.dimmed { opacity: .5; }
+
+    .feedback { margin-top: 12px; padding: 12px 14px; border: 2px solid; border-radius: 14px; font-weight: 700; }
+    .feedback strong { display: block; font-weight: 900; }
+    .feedback.ok { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+    .feedback.bad { border-color: var(--bad-border); background: var(--bad-bg); color: var(--bad-text); }
+    .quiz-next { width: 100%; margin-top: 10px; }
+
+    /* ---------- Celebración ---------- */
+
+    .celebration {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 34px 18px 22px;
+      text-align: center;
+    }
+    .celebration .trophy { font-size: 5rem; line-height: 1.1; animation: pop .5s ease both; }
+    .celebration h2 { font-size: 1.9rem; font-weight: 900; }
+    .celebration .actions { width: 100%; max-width: 340px; display: grid; gap: 10px; margin-top: 12px; }
+    .confetti {
+      position: absolute;
+      top: -24px;
+      pointer-events: none;
+      font-size: 1.3rem;
+      animation: fall 2.4s ease-in forwards;
+    }
+    @keyframes pop {
+      0% { transform: scale(.4); opacity: 0; }
+      70% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    @keyframes fall {
+      to { transform: translateY(460px) rotate(320deg); opacity: 0; }
+    }
+
+    /* ---------- Diálogo ---------- */
+
+    dialog {
+      width: min(340px, calc(100vw - 32px));
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      text-align: center;
+    }
+    dialog::backdrop { background: rgba(10, 15, 20, .55); }
+    dialog h2 { font-size: 1.25rem; font-weight: 900; }
+    dialog p { margin-top: 6px; color: var(--muted); }
+    dialog .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+
+    /* ---------- Tamaños ---------- */
+
+    @media (max-width: 560px) {
+      .thumbs { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (max-width: 380px) {
+      body { font-size: 1rem; }
+      .brand { font-size: .95rem; }
+      .brand svg { display: none; }
+      .tile { padding: 6px; gap: 5px; }
+      .tile .tile-emoji { font-size: 1.4rem; }
+      .tile .tile-clue { font-size: .85rem; }
+    }
+
+    @media (max-height: 740px) {
+      .tabs { margin: 8px 0; }
+      .tab { min-height: 48px; }
+      .flashcard { gap: 5px; padding: 12px; }
+      .flashcard .big-emoji { font-size: 3.2rem; }
+      .flashcard h2 { font-size: 1.6rem; }
+      .match-grid { grid-template-rows: repeat(5, minmax(60px, auto)); gap: 7px 10px; }
+      .tile { min-height: 60px; }
+    }
+
+    @media (max-height: 700px) {
+      .topbar { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 4px; }
+      .hero { padding: 2px 2px 8px; }
+      .block-list { gap: 8px; }
+      .block-card { padding: 10px 14px; }
+      .home-footer { margin-top: 8px; }
+      .tabs { margin: 6px 0; padding: 3px; }
+      .tab { min-height: 44px; }
+      .tab > span[aria-hidden] { display: none; }
+      .panel-bar { margin-bottom: 4px; }
+      .flashcard { gap: 4px; padding: 8px 12px 10px; }
+      .flashcard .big-emoji { margin-top: -20px; font-size: 2.8rem; }
+      .example { padding: 6px 10px; }
+      .match-grid { grid-template-rows: repeat(5, minmax(54px, auto)); gap: 6px 10px; }
+      .tile { min-height: 54px; padding-block: 4px; }
+      .message { margin: 6px 0 2px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .confetti { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#app" id="skip-link">Ir al contenido</a>
+
+  <header class="topbar">
+    <button type="button" class="brand" data-action="home" aria-label="Español Paso a Paso. Ir al inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#1f5f74"/>
+        <path d="M12 50h12V38h12V26h12V14h6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Español Paso a Paso</span>
+    </button>
+    <div class="stars-pill" role="img" id="stars-pill">
+      <span class="star" aria-hidden="true">★</span>
+      <span aria-hidden="true" id="stars-count">0/9</span>
+    </div>
+    <button type="button" class="icon-btn" data-action="theme" id="theme-btn"></button>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript><p>Para usar esta aplicación, activa JavaScript.</p></noscript>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">¿Empezar de nuevo?</h2>
+      <p>Se borran tus estrellas ⭐</p>
+      <div class="actions">
+        <button class="btn" value="cancel" autofocus>No</button>
+        <button class="btn btn-primary" value="reset">Sí, borrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="sr-only" role="status" aria-live="polite" id="announcer"></p>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ================================================================
+       1. CONTENIDOS
+       voz:  texto para el audio cuando difiere del texto escrito.
+       nota: aviso gramatical breve.
+       ================================================================ */
+
+    const BLOCKS = [
+      {
+        id: 'saludos',
+        title: 'Primeros pasos y saludos',
+        icon: '👋',
+        sample: 'Hola · Me llamo… · Gracias',
+        items: [
+          { id: 'hola', es: 'hola', emoji: '👋', pista: 'Para saludar.', ejemplo: '¡Hola! ¿Qué tal?' },
+          { id: 'buenos-dias', es: 'buenos días', emoji: '🌅', pista: 'Saludo de la mañana.', ejemplo: 'Buenos días, profesora.' },
+          { id: 'me-llamo', es: 'me llamo…', voz: 'me llamo', emoji: '🏷️', pista: 'Dices tu nombre.', ejemplo: 'Me llamo Amina.' },
+          { id: 'como-te-llamas', es: '¿cómo te llamas?', emoji: '❓', pista: 'Preguntas el nombre.', ejemplo: 'Hola, ¿cómo te llamas?' },
+          { id: 'por-favor', es: 'por favor', emoji: '🙏', pista: 'Pides algo con educación.', ejemplo: 'Un lápiz, por favor.' },
+          { id: 'gracias', es: 'gracias', emoji: '😊', pista: 'Alguien te ayuda.', ejemplo: 'Gracias por tu ayuda.' },
+          { id: 'perdon', es: 'perdón', emoji: '😅', pista: 'Haces algo mal sin querer.', ejemplo: '¡Perdón! ¿Estás bien?' },
+          { id: 'hasta-manana', es: 'hasta mañana', emoji: '🌙', pista: 'Te vas. Dices adiós.', ejemplo: 'Adiós, Marcos. ¡Hasta mañana!' }
+        ],
+        situations: [
+          {
+            emoji: '🌅',
+            text: 'Son las 9 de la mañana. Entras en clase.',
+            options: [
+              { text: 'Buenos días.', ok: true, why: '«Buenos días» es el saludo de la mañana.' },
+              { text: 'Hasta mañana.', why: 'Eso es para decir adiós. Ahora tú llegas.' },
+              { text: 'Perdón.', why: 'Eso es para pedir disculpas. Ahora quieres saludar.' }
+            ]
+          },
+          {
+            emoji: '🧑‍🤝‍🧑',
+            text: 'Hay una chica nueva. Quieres saber su nombre.',
+            options: [
+              { text: '¿Cómo te llamas?', ok: true, why: 'Es la pregunta para saber un nombre.' },
+              { text: 'Me llamo Omar.', why: 'Así dices tu nombre. Tú quieres preguntar.' },
+              { text: 'Gracias.', why: 'Busca una pregunta: empieza con «¿…?».' }
+            ]
+          },
+          {
+            emoji: '🖊️',
+            text: 'Tu compañero te da un bolígrafo.',
+            options: [
+              { text: 'Gracias.', ok: true, why: 'Alguien te ayuda: dices «gracias».' },
+              { text: 'Por favor.', why: '«Por favor» es para pedir. Ya tienes el bolígrafo.' },
+              { text: 'Hola.', why: 'Él te ayuda. ¿Qué palabra dices?' }
+            ]
+          },
+          {
+            emoji: '💥',
+            text: 'Chocas con una persona en el pasillo.',
+            options: [
+              { text: '¡Perdón!', ok: true, why: 'Es un accidente. Pides disculpas.' },
+              { text: '¡Buenos días!', why: 'Primero pide disculpas.' },
+              { text: 'Me llamo Sara.', why: 'No necesitas tu nombre. Pide disculpas.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'instituto',
+        title: 'En el instituto',
+        icon: '🏫',
+        sample: 'El aula · La mochila · No entiendo',
+        items: [
+          { id: 'profesor', es: 'el profesor / la profesora', voz: 'el profesor, la profesora', emoji: '🧑‍🏫', pista: 'Persona que enseña.', ejemplo: 'La profesora explica la lección.' },
+          { id: 'aula', es: 'el aula', emoji: '🏫', pista: 'La sala de clase.', ejemplo: 'Estamos en el aula 3.', nota: 'Es femenino: el aula nueva.' },
+          { id: 'mochila', es: 'la mochila', emoji: '🎒', pista: 'Bolsa para tus cosas.', ejemplo: 'Mi mochila es azul.' },
+          { id: 'cuaderno', es: 'el cuaderno', emoji: '📓', pista: 'Para escribir en clase.', ejemplo: 'Abre el cuaderno, por favor.' },
+          { id: 'bano', es: '¿puedo ir al baño?', emoji: '🚻', pista: 'Pides permiso para salir.', ejemplo: 'Profe, ¿puedo ir al baño?' },
+          { id: 'no-entiendo', es: 'no entiendo', emoji: '😕', pista: 'No comprendes algo.', ejemplo: 'Perdón, no entiendo la tarea.' },
+          { id: 'repetir', es: '¿puedes repetir?', emoji: '🔁', pista: 'Quieres oírlo otra vez.', ejemplo: '¿Puedes repetir, por favor?' },
+          { id: 'duda', es: 'tengo una duda', emoji: '🙋', pista: 'Quieres preguntar algo.', ejemplo: 'Profesor, tengo una duda.' }
+        ],
+        situations: [
+          {
+            emoji: '💨',
+            text: 'El profesor habla muy rápido. No entiendes nada.',
+            options: [
+              { text: '¿Puedes repetir, por favor?', ok: true, why: 'Así escuchas la frase otra vez.' },
+              { text: 'Hasta mañana.', why: 'Eso es para irte. Tú quieres escuchar otra vez.' },
+              { text: 'Tengo una mochila.', why: 'Pide al profesor la frase otra vez.' }
+            ]
+          },
+          {
+            emoji: '🚻',
+            text: 'Estás en clase. Necesitas ir al baño.',
+            options: [
+              { text: '¿Puedo ir al baño?', ok: true, why: '«¿Puedo…?» sirve para pedir permiso.' },
+              { text: '¿Dónde está el autobús?', why: 'Tú no buscas el autobús. Mira el dibujo.' },
+              { text: 'No entiendo.', why: 'Quieres pedir permiso. Busca «¿Puedo…?».' }
+            ]
+          },
+          {
+            emoji: '🤔',
+            text: 'Quieres preguntar algo sobre la tarea.',
+            options: [
+              { text: 'Profe, tengo una duda.', ok: true, why: 'Con «tengo una duda» avisas: quieres preguntar.' },
+              { text: 'Gracias, adiós.', why: 'Eso es para irte. Tú quieres preguntar.' },
+              { text: '¿Puedo ir al baño?', why: 'Tu pregunta es sobre la tarea.' }
+            ]
+          },
+          {
+            emoji: '🧑‍🏫',
+            text: 'La profesora pregunta: «¿Entiendes?». Tú no entiendes.',
+            options: [
+              { text: 'No, no entiendo.', ok: true, why: 'Muy bien. Así la profesora te ayuda.' },
+              { text: 'Sí, hasta mañana.', why: 'Di la verdad: no comprendes.' },
+              { text: 'La mochila.', why: 'Responde «no» y explica el problema.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ciudad',
+        title: 'Día a día y ciudad',
+        icon: '🏙️',
+        sample: 'El autobús · La farmacia · ¿Dónde está…?',
+        items: [
+          { id: 'agua', es: 'el agua', emoji: '💧', pista: 'Para beber.', ejemplo: 'Una botella de agua, por favor.', nota: 'Es femenino: el agua fría.' },
+          { id: 'autobus', es: 'el autobús', emoji: '🚌', pista: 'Transporte por la ciudad.', ejemplo: 'El autobús llega a las ocho.' },
+          { id: 'centro-salud', es: 'el centro de salud', emoji: '🏥', pista: 'Lugar para ver al médico.', ejemplo: 'Voy al centro de salud.' },
+          { id: 'farmacia', es: 'la farmacia', emoji: '💊', pista: 'Tienda de medicinas.', ejemplo: 'La farmacia está cerca.' },
+          { id: 'cuanto', es: '¿cuánto cuesta?', emoji: '💶', pista: 'Preguntas el precio.', ejemplo: '¿Cuánto cuesta el bocadillo?' },
+          { id: 'donde', es: '¿dónde está…?', voz: '¿dónde está?', emoji: '📍', pista: 'Buscas un lugar.', ejemplo: '¿Dónde está la biblioteca?' },
+          { id: 'ayuda', es: 'necesito ayuda', emoji: '🆘', pista: 'Tienes un problema.', ejemplo: 'Por favor, necesito ayuda.' },
+          { id: 'perdido', es: 'estoy perdido / perdida', voz: 'estoy perdido, estoy perdida', emoji: '🗺️', pista: 'No sabes dónde estás.', ejemplo: 'Estoy perdida. ¿Dónde está el metro?', nota: 'Chico: perdido · Chica: perdida' }
+        ],
+        situations: [
+          {
+            emoji: '🛍️',
+            text: 'Estás en una tienda. Quieres saber el precio.',
+            options: [
+              { text: '¿Cuánto cuesta?', ok: true, why: 'Con «¿cuánto cuesta?» preguntas el precio.' },
+              { text: '¿Dónde está?', why: '«¿Dónde?» es para lugares. Tú quieres el precio.' },
+              { text: 'Estoy perdido.', why: 'Piensa en dinero 💶.' }
+            ]
+          },
+          {
+            emoji: '🤒',
+            text: 'Necesitas una medicina. Buscas la farmacia.',
+            options: [
+              { text: '¿Dónde está la farmacia?', ok: true, why: '«¿Dónde está…?» sirve para buscar un lugar.' },
+              { text: '¿Cuánto cuesta la farmacia?', why: 'No quieres comprar la farmacia. Buscas el lugar.' },
+              { text: 'El autobús, gracias.', why: 'Haz una pregunta con «¿Dónde…?».' }
+            ]
+          },
+          {
+            emoji: '🗺️',
+            text: 'No sabes dónde estás. Hablas con una policía.',
+            options: [
+              { text: 'Estoy perdido/a. Necesito ayuda.', ok: true, why: 'Explicas el problema y pides ayuda.' },
+              { text: 'Hasta mañana.', why: 'No te vayas. Pide ayuda.' },
+              { text: '¿Cuánto cuesta?', why: 'No es una tienda. Tienes un problema.' }
+            ]
+          },
+          {
+            emoji: '🥵',
+            text: 'Hace mucho calor. Quieres beber.',
+            options: [
+              { text: 'Agua, por favor.', ok: true, why: 'Pides agua con educación.' },
+              { text: 'El cuaderno, por favor.', why: 'El cuaderno no se bebe 🙂.' },
+              { text: 'Perdón, hasta mañana.', why: 'Pide algo para beber 💧.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const MODES = [
+      { id: 'explora', label: '1 · Explora', icon: '👀' },
+      { id: 'relaciona', label: '2 · Relaciona', icon: '🔗' },
+      { id: 'que-dices', label: '3 · ¿Qué dices?', icon: '💬' }
+    ];
+
+    const PAIRS_PER_ROUND = 5;
+    const STORAGE_KEY = 'epap-progress-v1';
+
+    /* ================================================================
+       2. ALMACENAMIENTO Y PROGRESO
+       ================================================================ */
+
+    // localStorage can throw (private mode, blocked storage); the app must keep working.
+    const store = {
+      get(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      },
+      set(key, value) {
+        try { window.localStorage.setItem(key, value); } catch (e) { /* sin guardado */ }
+      },
+      remove(key) {
+        try { window.localStorage.removeItem(key); } catch (e) { /* sin guardado */ }
+      }
+    };
+
+    function loadProgress() {
+      let saved = {};
+      try { saved = JSON.parse(store.get(STORAGE_KEY)) || {}; } catch (e) { saved = {}; }
+
+      const clamp = (value, max) => Math.min(max, Math.max(0, Math.floor(Number(value)) || 0));
+      const result = {};
+
+      BLOCKS.forEach((block) => {
+        const entry = saved[block.id] || {};
+        const seen = Array.isArray(entry.seen) ? entry.seen : [];
+        result[block.id] = {
+          seen: block.items.map((item) => item.id).filter((id) => seen.includes(id)),
+          match: clamp(entry.match, PAIRS_PER_ROUND),
+          quiz: clamp(entry.quiz, block.situations.length)
+        };
+      });
+      return result;
+    }
+
+    let progress = loadProgress();
+
+    function saveProgress() {
+      store.set(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function isDone(block, modeId) {
+      const p = progress[block.id];
+      if (modeId === 'explora') return p.seen.length === block.items.length;
+      if (modeId === 'relaciona') return p.match === PAIRS_PER_ROUND;
+      return p.quiz === block.situations.length;
+    }
+
+    function blockStars(block) {
+      return MODES.filter((mode) => isDone(block, mode.id)).length;
+    }
+
+    function blockPercent(block) {
+      const p = progress[block.id];
+      const sum = p.seen.length / block.items.length + p.match / PAIRS_PER_ROUND + p.quiz / block.situations.length;
+      return Math.round((sum / MODES.length) * 100);
+    }
+
+    function totalStars() {
+      return BLOCKS.reduce((total, block) => total + blockStars(block), 0);
+    }
+
+    function completedBlocks() {
+      return BLOCKS.filter((block) => blockStars(block) === MODES.length).length;
+    }
+
+    /* ================================================================
+       3. AUDIO (Web Speech API)
+       ================================================================ */
+
+    const canSpeak = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+    let slowSpeech = store.get('epap-slow') === '1';
+    let spanishVoice = null;
+
+    function pickVoice() {
+      try {
+        const voices = window.speechSynthesis.getVoices();
+        const lang = (voice) => String(voice.lang).replace('_', '-').toLowerCase();
+        spanishVoice =
+          voices.find((voice) => lang(voice) === 'es-es') ||
+          voices.find((voice) => lang(voice).startsWith('es')) ||
+          null;
+      } catch (e) {
+        spanishVoice = null;
+      }
+    }
+
+    if (canSpeak) {
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+      window.addEventListener('pagehide', stopSpeaking);
+    }
+
+    function speak(text) {
+      if (!canSpeak) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new window.SpeechSynthesisUtterance(text);
+        utterance.lang = 'es-ES';
+        if (spanishVoice) utterance.voice = spanishVoice;
+        utterance.rate = slowSpeech ? 0.72 : 1.0;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) { /* el audio es opcional */ }
+    }
+
+    function stopSpeaking() {
+      if (!canSpeak) return;
+      try { window.speechSynthesis.cancel(); } catch (e) { /* el audio es opcional */ }
+    }
+
+    /* ================================================================
+       4. UTILIDADES Y ESTADO
+       ================================================================ */
+
+    const app = document.getElementById('app');
+    const announcer = document.getElementById('announcer');
+    const resetDialog = document.getElementById('reset-dialog');
+
+    let route = { block: null, mode: null };
+    let sessions = {};
+    const timers = new Set();
+
+    function later(fn, ms) {
+      const id = window.setTimeout(() => {
+        timers.delete(id);
+        fn();
+      }, ms);
+      timers.add(id);
+      return id;
+    }
+
+    function clearTimers() {
+      timers.forEach((id) => window.clearTimeout(id));
+      timers.clear();
+    }
+
+    function shuffle(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[char]));
+    }
+
+    const spoken = (item) => item.voz || item.es;
+    const findItem = (block, id) => block.items.find((item) => item.id === id);
+
+    function announce(text) {
+      announcer.textContent = '';
+      window.setTimeout(() => { announcer.textContent = text; }, 40);
+    }
+
+    function focusOn(selector) {
+      const element = app.querySelector(selector);
+      if (element) element.focus({ preventScroll: true });
+    }
+
+    function session(block) {
+      if (!sessions[block.id]) {
+        sessions[block.id] = {
+          explore: { index: 0, finished: false, newStar: false },
+          match: newMatchRound(block),
+          quiz: newQuiz(block)
+        };
+      }
+      return sessions[block.id];
+    }
+
+    // Coming back to a finished activity offers it again instead of the old celebration.
+    function restartIfFinished(block, modeId) {
+      const state = session(block);
+      if (modeId === 'explora' && state.explore.finished) {
+        state.explore = { index: 0, finished: false, newStar: false };
+      } else if (modeId === 'relaciona' && state.match.matched.size === PAIRS_PER_ROUND) {
+        state.match = newMatchRound(block, state.match.left);
+      } else if (modeId === 'que-dices' && state.quiz.finished) {
+        state.quiz = newQuiz(block);
+      }
+    }
+
+    function newMatchRound(block, previousIds) {
+      let ids = shuffle(block.items.map((item) => item.id)).slice(0, PAIRS_PER_ROUND);
+      // A new round should not repeat exactly the same five words.
+      while (previousIds && ids.every((id) => previousIds.includes(id))) {
+        ids = shuffle(block.items.map((item) => item.id)).slice(0, PAIRS_PER_ROUND);
+      }
+      const left = shuffle(ids);
+      let right = shuffle(ids);
+      // Both columns are shuffled independently; no pair may share a row.
+      while (right.some((id, row) => id === left[row])) {
+        right = shuffle(ids);
+      }
+      return { left, right, matched: new Set(), selected: null, newStar: false };
+    }
+
+    function newQuiz(block) {
+      return {
+        index: 0,
+        optionOrder: block.situations.map((situation) => shuffle(situation.options.map((_, i) => i))),
+        tried: [],
+        solved: false,
+        finished: false,
+        newStar: false
+      };
+    }
+
+    // Runs a progress change and reports whether it earned a new star.
+    function updateProgress(block, modeId, change) {
+      const before = isDone(block, modeId);
+      change(progress[block.id]);
+      saveProgress();
+      updateProgressUi();
+      return !before && isDone(block, modeId);
+    }
+
+    /* ================================================================
+       5. PLANTILLAS COMUNES
+       ================================================================ */
+
+    function meterHtml(block) {
+      const percent = blockPercent(block);
+      const stars = blockStars(block);
+      return `
+        <span class="meter-row" data-meter="${block.id}">
+          <span class="meter" role="progressbar" aria-label="Progreso: ${escapeHtml(block.title)}"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}">
+            <span style="width:${percent}%"></span>
+          </span>
+          <span class="meter-stars" role="img" aria-label="${stars} de ${MODES.length} estrellas">
+            <span class="star">${'★'.repeat(stars)}</span><span class="off">${'☆'.repeat(MODES.length - stars)}</span>
+          </span>
+        </span>`;
+    }
+
+    function updateProgressUi() {
+      const stars = totalStars();
+      document.getElementById('stars-count').textContent = `${stars}/${BLOCKS.length * MODES.length}`;
+      document.getElementById('stars-pill').setAttribute('aria-label', `${stars} estrellas de ${BLOCKS.length * MODES.length}`);
+
+      if (!route.block) return;
+      const meter = app.querySelector(`[data-meter="${route.block.id}"]`);
+      if (meter) meter.outerHTML = meterHtml(route.block);
+
+      MODES.forEach((mode) => {
+        const mark = app.querySelector(`#tab-${mode.id} .done-mark`);
+        if (mark) mark.hidden = !isDone(route.block, mode.id);
+      });
+    }
+
+    function listenButton(text, label, extraClass) {
+      if (!canSpeak) return '';
+      return `<button type="button" class="${extraClass}" data-action="speak" data-text="${escapeHtml(text)}"
+                aria-label="${escapeHtml(label)}">🔊</button>`;
+    }
+
+    function speedSwitch() {
+      if (!canSpeak) return '';
+      return `
+        <button type="button" class="switch" role="switch" aria-checked="${slowSpeech}"
+                aria-label="Audio lento" data-action="speed">
+          <span aria-hidden="true">🐢 Lento</span><span class="track" aria-hidden="true"></span>
+        </button>`;
+    }
+
+    /* ================================================================
+       6. VISTAS
+       ================================================================ */
+
+    function renderHome() {
+      const done = completedBlocks();
+      const greeting = done === BLOCKS.length ? '¡Lo has completado todo! 🏆' : 'Elige un tema 👇';
+
+      app.innerHTML = `
+        <section aria-labelledby="home-title">
+          <div class="hero">
+            <h1 id="home-title" tabindex="-1">¡Hola! 👋</h1>
+            <p>${greeting}</p>
+          </div>
+          <ul class="block-list">
+            ${BLOCKS.map((block) => `
+              <li>
+                <button type="button" class="block-card" data-action="open" data-block="${block.id}">
+                  <span class="block-icon" aria-hidden="true">${block.icon}</span>
+                  <span class="block-title">${block.title}</span>
+                  <span class="arrow" aria-hidden="true">›</span>
+                  <span class="block-sample">${block.sample}</span>
+                  ${meterHtml(block)}
+                </button>
+              </li>`).join('')}
+          </ul>
+          <footer class="home-footer">
+            <p>🏆 Bloques completados: <strong>${done}/${BLOCKS.length}</strong></p>
+            <button type="button" class="btn btn-quiet" data-action="ask-reset">Reiniciar progreso</button>
+          </footer>
+        </section>`;
+    }
+
+    function renderBlock() {
+      const { block, mode } = route;
+      app.innerHTML = `
+        <div class="block-head">
+          <button type="button" class="icon-btn" data-action="home" aria-label="Volver al inicio">←</button>
+          <div class="block-info">
+            <h1 tabindex="-1">${block.icon} ${block.title}</h1>
+            ${meterHtml(block)}
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Actividades">
+          ${MODES.map((m) => `
+            <button type="button" class="tab" role="tab" id="tab-${m.id}" aria-controls="panel"
+                    aria-selected="${m.id === mode}" tabindex="${m.id === mode ? 0 : -1}"
+                    data-action="tab" data-mode="${m.id}">
+              <span aria-hidden="true">${m.icon}</span>
+              <span>${m.label}</span>
+              <span class="done-mark" ${isDone(block, m.id) ? '' : 'hidden'}>★<span class="sr-only"> completada</span></span>
+            </button>`).join('')}
+        </div>
+        <section id="panel" role="tabpanel" aria-labelledby="tab-${mode}"></section>`;
+      renderPanel();
+    }
+
+    function renderPanel() {
+      if (route.mode === 'explora') renderExplore();
+      else if (route.mode === 'relaciona') renderMatch();
+      else renderQuiz();
+    }
+
+    /* ---------- Modo 1 · Explora ---------- */
+
+    function renderExplore() {
+      const block = route.block;
+      const state = session(block).explore;
+      const panel = document.getElementById('panel');
+      const item = block.items[state.index];
+
+      if (!progress[block.id].seen.includes(item.id)) {
+        const earned = updateProgress(block, 'explora', (p) => p.seen.push(item.id));
+        if (earned) state.newStar = true;
+      }
+
+      if (state.finished) {
+        renderCelebration(panel, 'explora', state.newStar, 'Has visto las 8 tarjetas.');
+        return;
+      }
+
+      const seen = progress[block.id].seen;
+      const allSeen = seen.length === block.items.length;
+      const isLast = state.index === block.items.length - 1;
+
+      panel.innerHTML = `
+        <div class="panel-bar">
+          <p class="instruction">${canSpeak ? '👂 Mira y escucha.' : '👀 Mira y lee.'}</p>
+          ${speedSwitch()}
+        </div>
+        <article class="card flashcard">
+          <p class="counter">${state.index + 1} / ${block.items.length}</p>
+          <div class="big-emoji" aria-hidden="true">${item.emoji}</div>
+          <h2>${item.es}</h2>
+          <p class="pista">${item.pista}</p>
+          ${item.nota ? `<p class="nota">⚠️ ${item.nota}</p>` : ''}
+          ${canSpeak ? `
+            <button type="button" class="btn btn-primary" data-action="speak" data-text="${escapeHtml(spoken(item))}"
+                    aria-label="Escuchar: ${escapeHtml(item.es)}">🔊 Escuchar</button>` : ''}
+          <div class="example">
+            <p><small>Ejemplo</small>${item.ejemplo}</p>
+            ${listenButton(item.ejemplo, 'Escuchar el ejemplo', 'icon-btn')}
+          </div>
+        </article>
+        <div class="pager">
+          <button type="button" class="btn" data-action="prev" ${state.index === 0 ? 'disabled' : ''}>← Anterior</button>
+          ${allSeen && isLast
+            ? '<button type="button" class="btn btn-primary" data-action="finish-explore">Terminar ★</button>'
+            : '<button type="button" class="btn btn-primary" data-action="next">Siguiente →</button>'}
+        </div>
+        <nav class="thumbs" aria-label="Todas las tarjetas">
+          ${block.items.map((other, i) => `
+            <button type="button" class="thumb ${seen.includes(other.id) ? 'seen' : ''}" data-action="goto" data-index="${i}"
+                    aria-label="${escapeHtml(other.es)}" title="${escapeHtml(other.es)}"
+                    ${i === state.index ? 'aria-current="true"' : ''}><span aria-hidden="true">${other.emoji}</span></button>`).join('')}
+        </nav>`;
+    }
+
+    function goToCard(index, focusSelector) {
+      const block = route.block;
+      const state = session(block).explore;
+      let target = index;
+
+      // Past the last card, jump back to the first one not seen yet.
+      if (target >= block.items.length) {
+        target = block.items.findIndex((item) => !progress[block.id].seen.includes(item.id));
+      }
+      if (target < 0 || target === state.index) return;
+
+      stopSpeaking();
+      state.index = target;
+      renderExplore();
+
+      const button = app.querySelector(focusSelector);
+      if (button && !button.disabled) button.focus({ preventScroll: true });
+      else focusOn('.pager .btn-primary');
+
+      const item = block.items[target];
+      announce(`Tarjeta ${target + 1}: ${item.es}. ${item.pista}`);
+    }
+
+    /* ---------- Modo 2 · Relaciona ---------- */
+
+    function renderMatch() {
+      const block = route.block;
+      const state = session(block).match;
+      const panel = document.getElementById('panel');
+
+      if (state.matched.size === PAIRS_PER_ROUND) {
+        renderCelebration(panel, 'relaciona', state.newStar, 'Has unido las 5 parejas.');
+        return;
+      }
+
+      const tile = (side, id) => {
+        const item = findItem(block, id);
+        const matched = state.matched.has(id);
+        const content = side === 'left'
+          ? `<span>${item.es}</span>`
+          : `<span class="tile-emoji" aria-hidden="true">${item.emoji}</span><span class="tile-clue">${item.pista}</span>`;
+        return `
+          <button type="button" class="tile ${side === 'left' ? 'word' : ''} ${matched ? 'matched' : ''}"
+                  data-action="${side === 'left' ? 'pick-left' : 'pick-right'}" data-id="${id}"
+                  ${matched ? 'aria-disabled="true"' : ''}
+                  ${side === 'left' ? `aria-pressed="${state.selected === id}"` : ''}>
+            ${content}${matched ? '<span class="sr-only"> (pareja correcta)</span>' : ''}
+          </button>`;
+      };
+
+      panel.innerHTML = `
+        <div class="panel-bar">
+          <p class="instruction">👆 Une las parejas.</p>
+          ${speedSwitch()}
+        </div>
+        <div class="match-grid">
+          <div class="match-col" role="group" aria-label="Palabras">${state.left.map((id) => tile('left', id)).join('')}</div>
+          <div class="match-col" role="group" aria-label="Significados">${state.right.map((id) => tile('right', id)).join('')}</div>
+        </div>
+        <p class="message" id="match-message">${matchCounter(state)}</p>
+        <div class="center">
+          <button type="button" class="btn" data-action="new-round">🔄 Nueva ronda</button>
+        </div>`;
+    }
+
+    function matchCounter(state) {
+      return state.matched.size === 0 ? 'Toca una palabra. ⬅️' : `${state.matched.size} de ${PAIRS_PER_ROUND} parejas ✨`;
+    }
+
+    function setMatchMessage(text, kind) {
+      const message = document.getElementById('match-message');
+      if (!message) return;
+      message.textContent = text;
+      message.className = `message ${kind || ''}`;
+      announce(text);
+    }
+
+    function clearWrong() {
+      app.querySelectorAll('.tile.wrong').forEach((tile) => tile.classList.remove('wrong'));
+    }
+
+    function pickLeft(button) {
+      const state = session(route.block).match;
+      const id = button.dataset.id;
+      if (state.matched.has(id)) return;
+
+      clearWrong();
+      state.selected = state.selected === id ? null : id;
+      app.querySelectorAll('[data-action="pick-left"]').forEach((tile) => {
+        tile.setAttribute('aria-pressed', String(tile.dataset.id === state.selected));
+      });
+      setMatchMessage(state.selected ? 'Ahora, toca su significado. ➡️' : matchCounter(state));
+    }
+
+    function pickRight(button) {
+      const block = route.block;
+      const state = session(block).match;
+      const id = button.dataset.id;
+      if (state.matched.has(id)) return;
+
+      clearTimers();
+      clearWrong();
+      if (!state.selected) {
+        setMatchMessage('Primero, toca una palabra. ⬅️');
+        return;
+      }
+
+      const leftTile = app.querySelector(`[data-action="pick-left"][data-id="${state.selected}"]`);
+      const picked = state.selected;
+      state.selected = null;
+      leftTile.setAttribute('aria-pressed', 'false');
+
+      if (picked !== id) {
+        void button.offsetWidth; // restarts the shake if this tile was already wrong
+        leftTile.classList.add('wrong');
+        button.classList.add('wrong');
+        setMatchMessage('Casi. ¡Prueba otra vez! 💪', 'bad');
+        later(() => {
+          leftTile.classList.remove('wrong');
+          button.classList.remove('wrong');
+        }, 700);
+        return;
+      }
+
+      state.matched.add(id);
+      [leftTile, button].forEach((tile) => {
+        tile.classList.add('matched');
+        tile.setAttribute('aria-disabled', 'true');
+        tile.insertAdjacentHTML('beforeend', '<span class="sr-only"> (pareja correcta)</span>');
+      });
+      speak(spoken(findItem(block, id)));
+
+      const earned = updateProgress(block, 'relaciona', (p) => { p.match = Math.max(p.match, state.matched.size); });
+      if (earned) state.newStar = true;
+
+      if (state.matched.size === PAIRS_PER_ROUND) {
+        setMatchMessage('¡Todas las parejas! 🎉', 'ok');
+        later(() => {
+          renderMatch();
+          focusOn('.celebration .btn-primary');
+        }, 1100);
+        return;
+      }
+
+      setMatchMessage(`¡Muy bien! ${matchCounter(state)}`, 'ok');
+      const next = app.querySelector('[data-action="pick-left"]:not(.matched)');
+      if (next && document.activeElement === button) next.focus({ preventScroll: true });
+    }
+
+    /* ---------- Modo 3 · ¿Qué dices? ---------- */
+
+    function renderQuiz() {
+      const block = route.block;
+      const state = session(block).quiz;
+      const panel = document.getElementById('panel');
+
+      if (state.finished) {
+        renderCelebration(panel, 'que-dices', state.newStar, 'Has respondido las 4 situaciones.');
+        return;
+      }
+
+      const situation = block.situations[state.index];
+      const order = state.optionOrder[state.index];
+      const isLast = state.index === block.situations.length - 1;
+      const lastTried = state.tried[state.tried.length - 1];
+      const answered = state.solved ? situation.options.find((option) => option.ok) : situation.options[lastTried];
+
+      const optionHtml = (optionIndex, position) => {
+        const option = situation.options[optionIndex];
+        const wrong = state.tried.includes(optionIndex) && !option.ok;
+        let cls = '';
+        if (state.solved) cls = option.ok ? 'right' : 'dimmed';
+        else if (wrong) cls = 'wrong';
+        const mark = state.solved && option.ok ? '✓' : 'ABC'[position];
+        return `
+          <button type="button" class="option ${cls}" data-action="answer" data-option="${optionIndex}"
+                  ${state.solved || wrong ? 'aria-disabled="true"' : ''}>
+            <span class="letter" aria-hidden="true">${mark}</span>
+            <span>${option.text}${state.solved && option.ok ? '<span class="sr-only"> (correcta)</span>' : ''}</span>
+          </button>`;
+      };
+
+      panel.innerHTML = `
+        <div class="panel-bar">
+          <p class="instruction">💬 ¿Qué dices?</p>
+          <p class="instruction">${state.index + 1} / ${block.situations.length}</p>
+        </div>
+        <div class="card situation">
+          <span class="situation-emoji" aria-hidden="true">${situation.emoji}</span>
+          <h2>${situation.text}</h2>
+          ${listenButton(situation.text, 'Escuchar la situación', 'icon-btn')}
+        </div>
+        <div class="options" role="group" aria-label="Respuestas">
+          ${order.map(optionHtml).join('')}
+        </div>
+        ${answered ? `
+          <div class="feedback ${state.solved ? 'ok' : 'bad'}">
+            <strong>${state.solved ? '¡Muy bien! 🎉' : 'Casi. Una pista 💡'}</strong>
+            ${answered.why}
+          </div>` : ''}
+        ${state.solved ? `
+          <button type="button" class="btn btn-primary quiz-next" data-action="quiz-next">
+            ${isLast ? 'Terminar ★' : 'Siguiente →'}
+          </button>` : ''}`;
+    }
+
+    function answer(optionIndex) {
+      const block = route.block;
+      const state = session(block).quiz;
+      if (state.solved || state.tried.includes(optionIndex)) return;
+
+      const option = block.situations[state.index].options[optionIndex];
+      state.tried.push(optionIndex);
+
+      if (option.ok) {
+        state.solved = true;
+        speak(option.text.replace('perdido/a', 'perdido'));
+        const earned = updateProgress(block, 'que-dices', (p) => { p.quiz = Math.max(p.quiz, state.index + 1); });
+        if (earned) state.newStar = true;
+      }
+
+      renderQuiz();
+      announce(`${option.ok ? 'Muy bien.' : 'Casi.'} ${option.why}`);
+
+      if (option.ok) {
+        const next = app.querySelector('.quiz-next');
+        next.focus({ preventScroll: true });
+        next.scrollIntoView({ block: 'nearest' });
+      } else {
+        focusOn('.option:not([aria-disabled="true"])');
+      }
+    }
+
+    function nextSituation() {
+      const block = route.block;
+      const state = session(block).quiz;
+      if (!state.solved) return;
+
+      stopSpeaking();
+      if (state.index === block.situations.length - 1) {
+        state.finished = true;
+        renderQuiz();
+        focusOn('.celebration .btn-primary');
+        return;
+      }
+      state.index += 1;
+      state.tried = [];
+      state.solved = false;
+      renderQuiz();
+      focusOn('.option');
+      announce(block.situations[state.index].text);
+    }
+
+    /* ---------- Celebración ---------- */
+
+    function renderCelebration(panel, modeId, newStar, summary) {
+      const block = route.block;
+      const complete = blockStars(block) === MODES.length;
+      const everything = completedBlocks() === BLOCKS.length;
+
+      let title = '¡Muy bien!';
+      let trophy = '🎉';
+      if (complete) { title = '¡Bloque completado!'; trophy = '🏅'; }
+      if (everything) { title = '¡Lo has logrado todo!'; trophy = '🏆'; }
+
+      const pendingMode = MODES.find((mode) => mode.id !== modeId && !isDone(block, mode.id));
+      const pendingBlock = BLOCKS.find((other) => other.id !== block.id && blockStars(other) < MODES.length);
+      let nextButton = '<button type="button" class="btn btn-primary" data-action="home">🏠 Ir al inicio</button>';
+      if (pendingMode) {
+        nextButton = `<button type="button" class="btn btn-primary" data-action="tab" data-mode="${pendingMode.id}">Ahora: ${pendingMode.label} →</button>`;
+      } else if (pendingBlock) {
+        nextButton = `<button type="button" class="btn btn-primary" data-action="open" data-block="${pendingBlock.id}">Otro tema: ${pendingBlock.icon} →</button>`;
+      }
+
+      const colors = ['⭐', '✨', '🎈', '💚', '🔷'];
+      const confetti = Array.from({ length: 14 }, (_, i) =>
+        `<span class="confetti" aria-hidden="true" style="left:${4 + i * 6.8}%;animation-delay:${(i % 5) * 0.16}s">${colors[i % colors.length]}</span>`
+      ).join('');
+
+      panel.innerHTML = `
+        <div class="card celebration">
+          ${confetti}
+          <div class="trophy" aria-hidden="true">${trophy}</div>
+          <h2>${title}</h2>
+          <p>${summary}</p>
+          <p><strong>${newStar ? 'Ganas una estrella ⭐' : '¡Buen repaso! 💪'}</strong></p>
+          <div class="actions">
+            ${nextButton}
+            <button type="button" class="btn" data-action="repeat" data-mode="${modeId}">🔁 Otra vez</button>
+          </div>
+        </div>`;
+      announce(`${title} ${summary}`);
+    }
+
+    function repeat(modeId) {
+      const block = route.block;
+      const state = session(block);
+      clearTimers();
+
+      if (modeId === 'explora') state.explore = { index: 0, finished: false, newStar: false };
+      else if (modeId === 'relaciona') state.match = newMatchRound(block, state.match.left);
+      else state.quiz = newQuiz(block);
+
+      renderPanel();
+      focusOn(`#tab-${modeId}`);
+    }
+
+    /* ================================================================
+       7. NAVEGACIÓN
+       Rutas: #/  ·  #/<bloque>/<modo>
+       ================================================================ */
+
+    function parseHash() {
+      const [blockId, modeId] = window.location.hash.replace(/^#\/?/, '').split('/');
+      const block = BLOCKS.find((candidate) => candidate.id === blockId) || null;
+      const mode = block ? (MODES.some((m) => m.id === modeId) ? modeId : MODES[0].id) : null;
+      return { block, mode };
+    }
+
+    function render() {
+      clearTimers();
+      stopSpeaking();
+      route = parseHash();
+      if (route.block) {
+        restartIfFinished(route.block, route.mode);
+        renderBlock();
+      } else {
+        renderHome();
+      }
+      updateProgressUi();
+    }
+
+    function navigate(hash) {
+      if (window.location.hash === hash) render();
+      else window.location.hash = hash;
+    }
+
+    // Tabs replace the history entry so the phone's back button returns to the home screen.
+    function openTab(modeId) {
+      window.history.replaceState(null, '', `#/${route.block.id}/${modeId}`);
+      render();
+      focusOn(`#tab-${modeId}`);
+    }
+
+    window.addEventListener('hashchange', () => {
+      render();
+      window.scrollTo(0, 0);
+      focusOn('h1');
+    });
+
+    /* ================================================================
+       8. TEMA, PROGRESO Y EVENTOS
+       ================================================================ */
+
+    function applyTheme(theme) {
+      const dark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#10161d' : '#faf7f0');
+      const button = document.getElementById('theme-btn');
+      button.textContent = dark ? '☀️' : '🌙';
+      button.setAttribute('aria-label', dark ? 'Activar modo claro' : 'Activar modo oscuro');
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      store.set('epap-theme', next);
+      applyTheme(next);
+    }
+
+    function resetProgress() {
+      store.remove(STORAGE_KEY);
+      progress = loadProgress();
+      sessions = {};
+      render();
+      focusOn('h1');
+      announce('Progreso borrado.');
+    }
+
+    function askReset() {
+      if (typeof resetDialog.showModal !== 'function') {
+        if (window.confirm('¿Borrar tus estrellas?')) resetProgress();
+        return;
+      }
+      resetDialog.returnValue = '';
+      resetDialog.showModal();
+    }
+
+    resetDialog.addEventListener('close', () => {
+      if (resetDialog.returnValue === 'reset') resetProgress();
+    });
+
+    const actions = {
+      home: () => navigate('#/'),
+      open: (button) => navigate(`#/${button.dataset.block}/explora`),
+      tab: (button) => openTab(button.dataset.mode),
+      theme: toggleTheme,
+      'ask-reset': askReset,
+      speak: (button) => speak(button.dataset.text),
+      speed: (button) => {
+        slowSpeech = !slowSpeech;
+        store.set('epap-slow', slowSpeech ? '1' : '0');
+        button.setAttribute('aria-checked', String(slowSpeech));
+      },
+      prev: () => goToCard(session(route.block).explore.index - 1, '[data-action="prev"]'),
+      next: () => goToCard(session(route.block).explore.index + 1, '[data-action="next"]'),
+      goto: (button) => goToCard(Number(button.dataset.index), `[data-action="goto"][data-index="${button.dataset.index}"]`),
+      'finish-explore': () => {
+        session(route.block).explore.finished = true;
+        renderExplore();
+        focusOn('.celebration .btn-primary');
+      },
+      'pick-left': pickLeft,
+      'pick-right': pickRight,
+      'new-round': () => {
+        const state = session(route.block);
+        clearTimers();
+        stopSpeaking();
+        state.match = newMatchRound(route.block, state.match.left);
+        renderMatch();
+        focusOn('[data-action="new-round"]');
+        announce('Nueva ronda.');
+      },
+      answer: (button) => answer(Number(button.dataset.option)),
+      'quiz-next': nextSituation,
+      repeat: (button) => repeat(button.dataset.mode)
+    };
+
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const action = actions[button.dataset.action];
+      if (action) action(button);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!route.block || event.altKey || event.ctrlKey || event.metaKey) return;
+
+      if (event.target.matches('[role="tab"]')) {
+        const index = MODES.findIndex((mode) => mode.id === event.target.dataset.mode);
+        const targets = {
+          ArrowRight: (index + 1) % MODES.length,
+          ArrowLeft: (index + MODES.length - 1) % MODES.length,
+          Home: 0,
+          End: MODES.length - 1
+        };
+        if (event.key in targets) {
+          event.preventDefault();
+          openTab(MODES[targets[event.key]].id);
+        }
+        return;
+      }
+
+      if (route.mode !== 'explora' || session(route.block).explore.finished || resetDialog.open) return;
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (step) {
+        event.preventDefault();
+        const action = step > 0 ? 'next' : 'prev';
+        goToCard(session(route.block).explore.index + step, `[data-action="${action}"]`);
+      }
+    });
+
+    // The skip link must not replace the current route hash.
+    document.getElementById('skip-link').addEventListener('click', (event) => {
+      event.preventDefault();
+      app.focus();
+    });
+
+    applyTheme(document.documentElement.getAttribute('data-theme'));
+    render();
+  })();
+  </script>
+</body>
+</html>
